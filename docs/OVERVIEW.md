@@ -12,7 +12,7 @@ It is a static site on GitHub Pages: no server, no database and no AI running wh
 
 The data comes from two free sources: the NHL's public APIs (games, rosters, shift charts, play-by-play, EDGE skating and shot speeds) and MoneyPuck (shot-by-shot expected goals, used non-commercially with credit on every page). No contract data is collected; cap hits are typed in by the user and stay in their browser.
 
-At 12:17 UTC each night, GitHub Actions runs nine Python scripts in order, each building on the last, and commits the results as JSON files. If one step fails, the rest still run and the site keeps yesterday's numbers for that part.
+Each day, scheduled for 12:17 UTC (about 7 a.m. Eastern), GitHub Actions runs nine Python scripts in order on GitHub's servers, each building on the last, and commits the results as JSON files. If one step fails, the rest still run and the site keeps yesterday's numbers for that part. GitHub can start scheduled jobs hours late when it's busy, so some days the update lands in the afternoon; it still runs once a day. Nothing runs on the owner's computer.
 
 | Step | Script | What it builds |
 | --- | --- | --- |
@@ -116,4 +116,4 @@ Standing rules:
 - MoneyPuck credited on every page; non-commercial use only.
 - Python standard library for the pipeline; plain JavaScript and hand-drawn SVG for the pages, with no frameworks. The pages use the browser’s built-in tools only, with no add-on frameworks or chart libraries.
 
-Two scheduled check-ins report on health: a weekly check every Monday (nightly runs, data freshness, missing games, test drift) and a September upkeep check (paused workflow, new cap figures, and a yearly rerun of the value-vs-standings check, tracked over time in CHECKS.md). Known limits: no contract data, every win priced the same, goalie seasons possibly a bit under-credited when describing a single season (CHECKS.md), and 50 current-season games (one week in late October, 2 to 4 per team) missing shift charts in the NHL feed.
+Two scheduled check-ins report on health, both running in the cloud (Anthropic's), reading the repo on GitHub and sending results to the owner's phone: a weekly check every Monday that only notifies when something needs attention (nightly runs, data freshness, missing games, test drift) and a September upkeep check (paused workflow, new cap figures, and a yearly rerun of the value-vs-standings check, tracked over time in CHECKS.md). Known limits: no contract data, every win priced the same, goalie seasons possibly a bit under-credited when describing a single season (CHECKS.md), and 50 current-season games (one week in late October, 2 to 4 per team) missing shift charts in the NHL feed.

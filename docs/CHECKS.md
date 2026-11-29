@@ -4,6 +4,18 @@ What we test the site against, what each check looks for, and what it found. New
 
 Rule of thumb: a check reports. It never changes a number by itself. If a check turns up a weakness, the options go to the owner first.
 
+## Where checks run
+
+Everything runs in the cloud; nothing needs the owner's computer or a browser extension, and it all works with the computer off.
+
+| Check | When | Where | What it does |
+| --- | --- | --- | --- |
+| Blend test and missing-games record | Every night, inside the isolated-impact step of the nightly update | GitHub's servers (GitHub Actions) | Rewrites `data/impact/test.json` and `data/impact/missing.json`. Notifies no one; the weekly check reads them. |
+| Weekly health check | Mondays, 4:59 pm ET | Anthropic's cloud (a scheduled task), reading the repo on GitHub | Did the nightly update run every day and succeed; is the data fresh; does a model test now prefer a different setting two weeks running; are missing games piling up on one team. Read-only. Sends a phone notification only when something needs attention. |
+| September upkeep check | Every September 3 | Anthropic's cloud, reading and (for its own rerun) writing to the repo | Was the nightly job paused over the summer (GitHub pauses scheduled jobs after 60 days without activity); are the cap figures current; reruns value vs. standings, adds a row to "Results over time" below and commits only that table and the standings file. Reports to the owner's phone; the owner deletes its temporary branch. |
+
+**Timing:** the nightly update is scheduled for 12:17 UTC (about 7:17 am Eastern), but GitHub doesn't guarantee start times for scheduled jobs. When its servers are busy a run can start hours late (Nov 26-28, 2026: about 3-4:30 pm Eastern). Nothing is lost; the site still updates once a day, a few hours later, and the weekly check flags a day that's actually missed.
+
 ## Ongoing checks (run automatically)
 
 ### Missing shift-chart games (nightly, since Nov 19, 2026)

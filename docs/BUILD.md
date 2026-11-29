@@ -13,7 +13,7 @@ There is no server, no database and no AI in either half. Everything is Python's
 
 ## The nightly job
 
-File: `.github/workflows/update-data.yml`. It runs every day at 12:17 UTC (about 7:17 am Eastern), and can also be started by hand. It runs nine scripts from `scripts/`, in order. Each one after the first is allowed to fail without stopping the rest, so one bad download only leaves that part a day old. At the end it commits whatever changed in `data/`.
+File: `.github/workflows/update-data.yml`. It is scheduled every day at 12:17 UTC (about 7:17 am Eastern) and can also be started by hand. GitHub can start scheduled jobs hours late when busy; the run still happens once a day. It runs nine scripts from `scripts/`, in order. Each one after the first is allowed to fail without stopping the rest, so one bad download only leaves that part a day old. At the end it commits whatever changed in `data/`.
 
 By default each script only refreshes the current season and fills in anything missing. Past seasons are built once and kept. Running with `--full` (or the job's `full` option) rebuilds everything.
 

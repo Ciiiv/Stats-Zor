@@ -46,7 +46,7 @@ Two more pages:
 
 ## How the data works
 
-Nothing runs on a server. `.github/workflows/update-data.yml` runs every morning at 12:17 UTC (about 7 a.m. Eastern), after MoneyPuck's overnight update. It runs seven scripts, then commits the JSON files they write to `data/`. The site reads those files.
+Nothing runs on a server. `.github/workflows/update-data.yml` is scheduled every morning at 12:17 UTC (about 7 a.m. Eastern), after MoneyPuck's overnight update. It runs nine scripts on GitHub's servers, then commits the JSON files they write to `data/`, and GitHub Pages republishes the site. The site reads those files. GitHub doesn't guarantee start times for scheduled jobs: when its servers are busy the run can start hours late (in late November 2026 it often started mid-afternoon Eastern instead of 7 a.m.). Nothing is lost; the data still updates once a day, and the Monday health check flags a day that's actually missed. Nothing in the pipeline, the site or the scheduled check-ins runs on the owner's computer or needs a browser extension; the only thing kept on a device is cap hits typed into a player page, saved in that browser.
 
 | Script | Writes | From |
 |---|---|---|
