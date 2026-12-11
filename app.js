@@ -1014,7 +1014,7 @@ const UNIT_PCT = 'The big number is a percentile: 97th means better than 97% of 
 const LEAD_LISTS = [['xgs', '5v5 xG share'], ['ixg', 'Creates'], ['xga', 'Suppresses'], ['lines', 'Forward lines'], ['pairs', 'D pairs']];
 const LEAD_MIN = 600, LEAD_MIN3 = 1500, LEAD_LINE = 300, LEAD_LINE3 = 400, LEAD_LINE_FLOOR = 100, LEAD_MIN_FLOOR = 150;
 const LINESD = {};
-async function loadLines(y) {
+async function loadLeadLines(y) {  // Leaders tab copy (rows as objects); not loadLines, which the Linemates section uses
   if (LINESD[y] !== undefined) return LINESD[y];
   try { const j = await getJSON(`data/lines/${y}.json`); LINESD[y] = j.lines.map(r => { const o = {}; j.fields.forEach((k, i) => { o[k] = r[i]; }); return o; }); }
   catch (e) { LINESD[y] = null; }
@@ -1043,7 +1043,7 @@ const GEM_BUILD = {
     const span = three ? `three seasons to ${sLabel(y)}` : sLabel(y);
     const toggles = [['side', [['best', 'Best'], ['worst', 'Worst']]], ...(list === 'lines' || list === 'pairs' ? [] : [['grp', [['F', 'Forwards'], ['D', 'Defense']]]]), ['span', [['season', 'This season'], ['three', '3 seasons']]]];
     if (list === 'lines' || list === 'pairs') {
-      const [ls, ts] = await Promise.all([Promise.all(ys.map(z => loadLines(z).catch(() => null))), Promise.all(ys.map(z => loadTeam5(z).catch(() => null)))]);
+      const [ls, ts] = await Promise.all([Promise.all(ys.map(z => loadLeadLines(z).catch(() => null))), Promise.all(ys.map(z => loadTeam5(z).catch(() => null)))]);
       if (!ls[0]) return { items, toggles, rebuild: true, filters: LEAD_LISTS, unit: '', sub: `No line data for ${sLabel(y)} yet.` };
       const type = list === 'lines' ? 'L' : 'P', C = new Map();
       ls.forEach((L, k) => (L || []).forEach(r => {
@@ -1406,6 +1406,8 @@ function pickGem(id, id2) {
 }
 function renderLineup(U, sd) {
   const A = sd.byId.get(S.A);
+  // follow the selected player's team that season: reset whenever player A or the season changes; a team picked by hand sticks until then
+  if (A && S.lineupFor !== A.id + ':' + S.season) { S.lineupFor = A.id + ':' + S.season; S.lineupTeam = A.team; }
   if (!S.lineupTeam || !sd.teams.includes(S.lineupTeam)) S.lineupTeam = A ? A.team : sd.teams[0];
   $('lineupTeam').innerHTML = sd.teams.map(t => `<option${t === S.lineupTeam ? ' selected' : ''}>${t}</option>`).join('');
   const minG = Math.max(5, Math.round(0.25 * sd.gpmax));
